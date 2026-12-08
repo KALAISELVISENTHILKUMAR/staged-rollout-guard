@@ -1,0 +1,43 @@
+{
+  "policy": {
+    "stages": [
+      10,
+      50,
+      100
+    ],
+    "consecutive_windows": 2,
+    "minimum_requests": 100,
+    "p95_ms_max": 250,
+    "max_error_basis_points": 100
+  },
+  "observations": [
+    {
+      "minute": 1,
+      "stage": 10,
+      "requests": 200,
+      "errors": 1,
+      "p95_ms": 160
+    },
+    {
+      "minute": 2,
+      "stage": 10,
+      "requests": 200,
+      "errors": 1,
+      "p95_ms": 160
+    },
+    {
+      "minute": 3,
+      "stage": 50,
+      "requests": 200,
+      "errors": 1,
+      "p95_ms": 160
+    },
+    {
+      "minute": 4,
+      "stage": 50,
+      "requests": 200,
+      "errors": 12,
+      "p95_ms": 340
+    }
+  ]
+}
