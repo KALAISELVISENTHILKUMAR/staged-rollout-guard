@@ -19,3 +19,16 @@ The healthy example returns **0**, promotes twice, and completes. The regression
 Inputs are synthetic aggregated health windows. This does not call cloud or Kubernetes APIs, validate upstream metric accuracy, compare control and canary populations, detect distributed telemetry delays, or deploy or roll back a real service.
 
 AI-assisted defensive portfolio project with local integration tests and synthetic inputs. No production deployment is claimed.
+
+## Live local rollout advice
+
+Keep the recommendation process open by piping an authorized local aggregate exporter into `python3 rollout_stream.py healthy.json`. Only the policy from the named file is used. The exporter must flush a JSON object per completed window: `{"minute":1,"stage":10,"requests":200,"errors":1,"p95_ms":160}`. Minutes must strictly increase and stage must follow the most recent recommendation. Reports flush before EOF and include any hold, gap reset, promotion, or terminal recommendation. The process exits 0 on a completed healthy recommendation, 1 on a modeled rollback, 2 on malformed input, and 3 if EOF arrives before a terminal decision.
+
+Try locally with documentation fixtures:
+
+```sh
+python3 -c 'import json; [print(json.dumps(row),flush=True) for row in json.load(open("regression.json"))["observations"]]' |
+  python3 rollout_stream.py healthy.json
+```
+
+The result recommends 50% after minute two and models rollback at minute four due to both error rate and latency. Policy is capped at 64 KiB and rows at 4096 characters. It holds only sufficient state for recommendations, not long-term history. Neither exporting a recommendation nor returning an exit code changes traffic. This stream needs an external producer with sound event-time and correctly reported stage; gaps reset only when the next sample arrives, not on a wall-clock timer.
