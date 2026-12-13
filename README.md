@@ -2,6 +2,12 @@
 
 Replay timestamped health observations through a staged deployment decision process. Advance from 10% to 50% to 100% only after each stage achieves two consecutive healthy 1-minute windows. Significant error-rate or p95-latency breaches roll the simulation back to a previously stable release; data gaps reset the streak and low traffic holds rather than approving a rollout.
 
+## Run on GitHub-hosted CI
+
+The [verified GitHub Actions run](https://github.com/KALAISELVISENTHILKUMAR/staged-rollout-guard/actions/runs/49069752605) exercised the streaming CLI with synthetic windows: a healthy rollout advanced 10% → 50% → 100%, a regression recommended returning all traffic to the stable release, and incomplete or malformed input did not approve a deployment.
+
+The check runs on pushes to trusted `main`, or from the Actions tab with `main` selected. Open the job summary to see the expected outcomes. Run `python3 ci_verify.py` locally for the same controls. It tests recommendations on fixtures, not a live service, and does not deploy or modify traffic.
+
 ## Run
 
 Python 3.10+, standard library only. From the repository root:
@@ -18,7 +24,7 @@ The healthy example returns **0**, promotes twice, and completes. The regression
 
 Inputs are synthetic aggregated health windows. This does not call cloud or Kubernetes APIs, validate upstream metric accuracy, compare control and canary populations, detect distributed telemetry delays, or deploy or roll back a real service.
 
-AI-assisted defensive portfolio project with local integration tests and synthetic inputs. No production deployment is claimed.
+AI-assisted defensive portfolio project with local integration tests and verified GitHub-hosted CI and synthetic inputs. No production deployment is claimed.
 
 ## Live local rollout advice
 
