@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Staged Rollout Guard</title>
+<style>
+:root{color-scheme:light;--ink:#14213a;--muted:#425471;--border:#d4ddea;--soft:#f5f8fc;--accent:#1742a6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.6 system-ui,sans-serif}
+header,main,footer{max-width:1120px;margin:auto;padding:0 22px}
+header{padding-top:34px;padding-bottom:18px}
+.eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-size:12px}
+h1{font-size:30px;line-height:1.2;margin:6px 0} h2{font-size:18px;margin:0 0 6px}
+p{margin:6px 0 14px;color:var(--muted)}
+main{display:grid;gap:18px;grid-template-columns:1fr 1fr;align-items:start}
+section{padding:19px;background:white;border:1px solid var(--border);border-radius:12px;min-width:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button{font:inherit;font-size:14px;font-weight:650;border:1px solid #bac8dd;color:var(--ink);background:white;padding:7px 11px;border-radius:7px;cursor:pointer}
+button:hover{background:#edf2fa}button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+:focus-visible{outline:3px solid #4264df;outline-offset:2px}
+label{display:block;font-weight:650;margin:10px 0 4px}
+textarea{width:100%;min-height:315px;resize:vertical;border:1px solid #bac8dd;border-radius:8px;padding:11px;font:14px/1.55 ui-monospace,monospace;color:var(--ink);background:#fcfdff}
+#result{padding:12px;background:var(--soft);border-left:4px solid #62789b;border-radius:5px;overflow-wrap:anywhere}
+#result[data-state="healthy-release"]{border-color:#087443}
+#result[data-state="rolled-back"],#result[data-state="invalid"]{border-color:#b3261e}
+#result[data-state="insufficient-evidence"]{border-color:#996400}
+#result p{margin:3px 0 0} #decision{font-size:18px}
+#report{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}td,th{padding:8px;border-bottom:1px solid var(--border)}
+caption{text-align:left;font-weight:700;padding:4px 0}
+footer{padding-block:17px;color:var(--muted);font-size:14px}
+a{color:var(--accent)}
+@media(max-width:780px){main{grid-template-columns:1fr}header{padding-top:22px}textarea{min-height:220px}}
+</style>
+<header><div class="eyebrow">DevOps / Release engineering</div><h1>Staged Rollout Guard</h1><p>Replay rollout health windows and see when a policy recommends promotion, a hold, or rollback.</p></header>
+<main>
+<section aria-labelledby="inputs"><h2 id="inputs">1. Add health windows</h2><p>Try a sample, or paste authorized, non-sensitive aggregate telemetry. Your input stays in this browser.</p>
+<div class="controls"><button type="button" id="healthy">Healthy example</button><button type="button" id="regression">Regression example</button></div>
+<label for="scenario">Scenario JSON</label><textarea id="scenario" spellcheck="false" aria-describedby="syntax"></textarea>
+<p id="syntax">Use a policy and up to 2,000 observations. An error threshold of 100 basis points means 1%.</p>
+<div class="controls"><button type="button" class="primary" id="evaluate">Evaluate scenario</button><button type="button" id="clear">Clear</button></div></section>
+<section aria-labelledby="results"><h2 id="results">2. Review the decision</h2>
+<div role="status" id="result" aria-atomic="true"><strong id="decision">No decision</strong><p id="share">Add a scenario to see the recommendation.</p></div>
+<div id="report" hidden><table><caption>Decision timeline</caption><thead><tr><th scope="col">Minute</th><th scope="col">Stage</th><th scope="col">Action</th><th scope="col">Evidence</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<footer>Decision support only. It does not connect to infrastructure, route traffic, or roll back deployments. <a href="https://github.com/KALAISELVISENTHILKUMAR/staged-rollout-guard">View source and CLI</a>.</footer>
+<script src="rollout.js" defer></script>
+</html>
