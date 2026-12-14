@@ -2,6 +2,10 @@
 
 Replay timestamped health observations through a staged deployment decision process. Advance from 10% to 50% to 100% only after each stage achieves two consecutive healthy 1-minute windows. Significant error-rate or p95-latency breaches roll the simulation back to a previously stable release; data gaps reset the streak and low traffic holds rather than approving a rollout.
 
+## Try the browser workbench
+
+[Open the live workbench](https://kalaiselvisenthilkumar.github.io/staged-rollout-guard/). **Healthy example** promotes from 10% to 50% to 100%; **Regression example** recommends rollback at minute four and shows why. You can paste up to 2,000 authorized aggregate health windows in the same JSON format as the CLI. The page evaluates on demand without uploading your input or changing traffic. Run `python3 -m unittest browser_parity -v` with Node.js installed to check 204 cases against the Python model.
+
 ## Run on GitHub-hosted CI
 
 The [verified GitHub Actions run](https://github.com/KALAISELVISENTHILKUMAR/staged-rollout-guard/actions/runs/49069752605) exercised the streaming CLI with synthetic windows: a healthy rollout advanced 10% → 50% → 100%, a regression recommended returning all traffic to the stable release, and incomplete or malformed input did not approve a deployment.
